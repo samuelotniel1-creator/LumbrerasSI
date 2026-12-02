@@ -26,6 +26,7 @@ import {
   timings,
   type ServiceId,
 } from "@/config/site";
+import type { LandingImages } from "@/config/landing-images";
 import {
   buildRequestMessage,
   directMessage,
@@ -36,6 +37,7 @@ import { WhatsAppIcon } from "./icons";
 
 type Props = {
   open: boolean;
+  images: LandingImages;
   initialService?: ServiceId;
   onClose: () => void;
 };
@@ -58,7 +60,7 @@ const timingIcons: Record<string, LucideIcon> = {
   "Solo quiero una cotización": ReceiptText,
 };
 
-export default function Questionnaire({ open, initialService, onClose }: Props) {
+export default function Questionnaire({ open, images, initialService, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -211,7 +213,7 @@ export default function Questionnaire({ open, initialService, onClose }: Props) 
                       onClick={() => chooseService(s.id)}
                       leading={
                         <Image
-                          src={s.image}
+                          src={images[s.id].src}
                           alt=""
                           width={112}
                           height={112}

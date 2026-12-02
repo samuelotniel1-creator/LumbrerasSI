@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { HandHeart, MessageSquareText, Sparkles } from "lucide-react";
-import nosotrosImg from "@/assets/images/nosotros.webp";
+import type { ResolvedImage } from "@/config/landing-images";
 import { site } from "@/config/site";
 
 const values = [
@@ -9,7 +9,7 @@ const values = [
   { icon: Sparkles, text: "Cuidamos tu casa y dejamos limpio al terminar." },
 ];
 
-export default function About() {
+export default function About({ image }: { image: ResolvedImage }) {
   return (
     <section id="nosotros" aria-labelledby="nosotros-titulo" className="overflow-hidden bg-niebla py-20 sm:py-24 lg:py-32">
       <div className="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
@@ -21,12 +21,12 @@ export default function About() {
           />
           <div className="relative aspect-[4/3.4] overflow-hidden rounded-[28px] shadow-alta">
             <Image
-              src={nosotrosImg}
-              alt="Técnico instalando una llave en la cocina de una casa (imagen ilustrativa)"
+              src={image.src}
+              alt={image.custom ? "Equipo de Lumbreras Servicios Integrales" : "Técnico instalando una llave en la cocina de una casa (imagen ilustrativa)"}
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
               className="object-cover"
-              placeholder="blur"
+              {...(image.blurDataURL ? { placeholder: "blur" as const, blurDataURL: image.blurDataURL } : {})}
             />
           </div>
         </div>

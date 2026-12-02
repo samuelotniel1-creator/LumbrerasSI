@@ -9,17 +9,21 @@ import { RequestProvider } from "@/components/RequestContext";
 import Reveal from "@/components/Reveal";
 import Services from "@/components/Services";
 import Works from "@/components/Works";
+import { getLandingImages } from "@/lib/landing-images";
 
-export default function Home() {
+// Página estática; se regenera al cambiar una imagen desde /admin/imagenes.
+export default async function Home() {
+  const images = await getLandingImages();
+
   return (
-    <RequestProvider>
+    <RequestProvider images={images}>
       <Header />
       <main>
-        <Hero />
-        <Services />
+        <Hero image={images.hero} />
+        <Services images={images} />
         <HowItWorks />
         <Works />
-        <About />
+        <About image={images.nosotros} />
         <Contact />
       </main>
       <Footer />

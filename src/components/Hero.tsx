@@ -1,22 +1,22 @@
 import Image from "next/image";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
-import heroImg from "@/assets/images/hero-tecnico.webp";
+import type { ResolvedImage } from "@/config/landing-images";
 import { site } from "@/config/site";
 import { RequestButton } from "./RequestContext";
 
-export default function Hero() {
+export default function Hero({ image }: { image: ResolvedImage }) {
   return (
     <section id="inicio" aria-labelledby="hero-titulo" className="relative lg:pb-10">
       {/* Foto protagonista */}
       <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:absolute lg:top-0 lg:right-0 lg:bottom-10 lg:aspect-auto lg:w-[63%] lg:rounded-bl-[56px]">
         <Image
-          src={heroImg}
-          alt="Técnico sonriente dando mantenimiento a un aire acondicionado en una casa (imagen ilustrativa)"
+          src={image.src}
+          alt={image.custom ? "Técnico de Lumbreras Servicios Integrales trabajando en una casa" : "Técnico sonriente dando mantenimiento a un aire acondicionado en una casa (imagen ilustrativa)"}
           priority
           fill
           sizes="(min-width: 1024px) 63vw, 100vw"
           className="hero-foto object-cover object-[38%_center] lg:object-[30%_center]"
-          placeholder="blur"
+          {...(image.blurDataURL ? { placeholder: "blur" as const, blurDataURL: image.blurDataURL } : {})}
         />
       </div>
 

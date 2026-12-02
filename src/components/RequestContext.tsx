@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState } from "react";
+import type { LandingImages } from "@/config/landing-images";
 import type { ServiceId } from "@/config/site";
 import Questionnaire from "./Questionnaire";
 
@@ -10,7 +11,7 @@ type RequestContextValue = {
 
 const RequestContext = createContext<RequestContextValue | null>(null);
 
-export function RequestProvider({ children }: { children: React.ReactNode }) {
+export function RequestProvider({ children, images }: { children: React.ReactNode; images: LandingImages }) {
   const [open, setOpen] = useState(false);
   const [initialService, setInitialService] = useState<ServiceId | undefined>();
   const [session, setSession] = useState(0);
@@ -27,6 +28,7 @@ export function RequestProvider({ children }: { children: React.ReactNode }) {
       <Questionnaire
         key={session}
         open={open}
+        images={images}
         initialService={initialService}
         onClose={() => setOpen(false)}
       />

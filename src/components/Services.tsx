@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import type { LandingImages, ResolvedImage } from "@/config/landing-images";
 import { services, type Service } from "@/config/site";
 import { RequestButton } from "./RequestContext";
 
-export default function Services() {
+export default function Services({ images }: { images: LandingImages }) {
   const [featured, ...rest] = services;
   const others = rest.filter((s) => s.id !== "otros");
   const otros = services.find((s) => s.id === "otros")!;
@@ -22,15 +23,15 @@ export default function Services() {
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           <li className="sm:col-span-2" data-reveal>
-            <ServiceCard service={featured} wide />
+            <ServiceCard service={featured} image={images[featured.id]} wide />
           </li>
           {others.map((s, i) => (
             <li key={s.id} data-reveal style={{ "--reveal-delay": `${(i % 3) * 90}ms` } as React.CSSProperties}>
-              <ServiceCard service={s} />
+              <ServiceCard service={s} image={images[s.id]} />
             </li>
           ))}
           <li className="sm:col-span-2 lg:col-span-3" data-reveal>
-            <OtherServicesCard service={otros} />
+            <OtherServicesCard service={otros} image={images.otros} />
           </li>
         </ul>
       </div>
@@ -38,7 +39,7 @@ export default function Services() {
   );
 }
 
-function ServiceCard({ service, wide = false }: { service: Service; wide?: boolean }) {
+function ServiceCard({ service, image, wide = false }: { service: Service; image: ResolvedImage; wide?: boolean }) {
   return (
     <article
       className={`group flex h-full flex-col overflow-hidden rounded-[26px] bg-white shadow-suave ${
@@ -47,12 +48,12 @@ function ServiceCard({ service, wide = false }: { service: Service; wide?: boole
     >
       <div className={`relative aspect-[4/3] overflow-hidden ${wide ? "sm:aspect-[16/9] lg:aspect-auto lg:w-[58%]" : ""}`}>
         <Image
-          src={service.image}
-          alt={service.imageAlt}
+          src={image.src}
+          alt={image.custom ? `Servicio de ${service.name.toLowerCase()}` : service.imageAlt}
           fill
           sizes={wide ? "(min-width: 1024px) 480px, (min-width: 640px) 90vw, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw"}
           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-          placeholder="blur"
+          {...blur(image)}
         />
       </div>
       <div className={`flex flex-1 flex-col p-6 sm:p-7 ${wide ? "lg:justify-center lg:p-10" : ""}`}>
@@ -77,7 +78,7 @@ function ServiceCard({ service, wide = false }: { service: Service; wide?: boole
   );
 }
 
-function OtherServicesCard({ service }: { service: Service }) {
+function OtherServicesCard({ service, image }: { service: Service; image: ResolvedImage }) {
   return (
     <article className="group grid overflow-hidden rounded-[26px] bg-petroleo text-white shadow-suave lg:grid-cols-[1fr_0.9fr]">
       <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
@@ -98,14 +99,18 @@ function OtherServicesCard({ service }: { service: Service }) {
       </div>
       <div className="relative order-first aspect-[16/9] overflow-hidden lg:order-none lg:aspect-auto lg:min-h-[340px]">
         <Image
-          src={service.image}
-          alt={service.imageAlt}
+          src={image.src}
+          alt={image.custom ? `Servicio de ${service.name.toLowerCase()}` : service.imageAlt}
           fill
           sizes="(min-width: 1024px) 560px, 100vw"
           className="object-cover object-[center_30%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-          placeholder="blur"
+          {...blur(image)}
         />
       </div>
     </article>
   );
+}
+
+function blur(image: ResolvedImage) {
+  return image.blurDataURL ? { placeholder: "blur" as const, blurDataURL: image.blurDataURL } : {};
 }
