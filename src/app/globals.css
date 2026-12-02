@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  --color-petroleo: #003654;
+  --color-petroleo-900: #002438;
+  --color-petroleo-700: #0b4a6c;
+  --color-turquesa: #00a5a8;
+  --color-turquesa-600: #008a8d;
+  --color-turquesa-100: #dff3f3;
+  --color-niebla: #f3f6f8;
+  --color-linea: #dfe6eb;
+  --color-tinta: #0f2533;
+  --color-tinta-suave: #435766;
+  --color-wa: #0f7a3d;
+  --color-wa-hover: #0b6532;
+  --color-wa-burbuja: #e3f6e6;
+
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --shadow-suave: 0 18px 40px -22px rgb(0 36 56 / 0.28), 0 4px 12px -6px rgb(0 36 56 / 0.12);
+  --shadow-alta: 0 30px 60px -28px rgb(0 36 56 / 0.45), 0 8px 20px -10px rgb(0 36 56 / 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-tinta antialiased;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-petroleo;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-turquesa);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-turquesa);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-turquesa-600);
+  }
+
+  html {
+    scrollbar-color: #9fb3c0 var(--color-niebla);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 font-display text-lg font-bold whitespace-nowrap;
+    transition:
+      transform 300ms var(--ease-out-quart),
+      background-color 200ms var(--ease-out-quart),
+      box-shadow 300ms var(--ease-out-quart),
+      color 200ms var(--ease-out-quart);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    @apply bg-turquesa text-petroleo-900 shadow-suave;
+  }
+  .btn-primary:hover {
+    @apply bg-[#13b8bb];
+  }
+
+  .btn-dark {
+    @apply bg-petroleo text-white shadow-suave;
+  }
+  .btn-dark:hover {
+    @apply bg-petroleo-700;
+  }
+
+  .btn-ghost-light {
+    @apply text-white ring-2 ring-white/40 ring-inset;
+  }
+  .btn-ghost-light:hover {
+    @apply bg-white/10 ring-white/70;
+  }
+
+  .btn-outline {
+    @apply bg-white text-petroleo ring-2 ring-petroleo/15 ring-inset;
+  }
+  .btn-outline:hover {
+    @apply ring-petroleo/40;
+  }
+
+  .btn-wa {
+    @apply bg-wa text-white shadow-suave;
+  }
+  .btn-wa:hover {
+    @apply bg-wa-hover;
+  }
+}
+
+/* Aparición al hacer scroll: el contenido es visible por defecto y solo se anima con JS activo. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Escuadra "L" del logo: se dibuja una vez en la portada. */
+@keyframes escuadra {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes bloque {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes foto {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-bloque {
+  animation: bloque 1000ms var(--ease-out-expo) 120ms both;
+}
+.hero-foto {
+  animation: foto 1600ms var(--ease-out-expo) both;
+}
+.hero-escuadra {
+  animation: escuadra 900ms var(--ease-out-expo) 650ms both;
+}
+
+/* Cuestionario */
+dialog.cuestionario::backdrop {
+  background: rgb(0 36 56 / 0.55);
+  backdrop-filter: blur(4px);
+}
+dialog.cuestionario[open] {
+  animation: bloque 500ms var(--ease-out-expo) both;
+}
+.paso-entra {
+  animation: paso 420ms var(--ease-out-expo) both;
+}
+@keyframes paso {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-bloque,
+  .hero-foto,
+  .hero-escuadra,
+  .paso-entra,
+  dialog.cuestionario[open] {
+    animation: none;
+  }
+}
