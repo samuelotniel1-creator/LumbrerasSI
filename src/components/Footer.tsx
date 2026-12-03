@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { Lock, MapPin } from "lucide-react";
 import logo from "@/assets/images/logo-horizontal.webp";
 import { navLinks, site } from "@/config/site";
 import { directMessage, whatsappUrl } from "@/lib/whatsapp";
@@ -48,7 +48,17 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-linea pt-6 text-base text-tinta-suave sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {site.name}.</p>
-          <p>Las fotografías de este sitio son ilustrativas.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>Las fotografías de este sitio son ilustrativas.</p>
+            <a
+              href="/admin"
+              rel="nofollow"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-tinta-suave ring-1 ring-linea transition-colors ring-inset hover:bg-white hover:text-petroleo"
+            >
+              <Lock className="size-3.5" strokeWidth={2} aria-hidden="true" />
+              Administración
+            </a>
+          </div>
         </div>
       </div>
     </footer>
